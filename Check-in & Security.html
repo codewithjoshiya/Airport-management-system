@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check-in & Security Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+        h1 {
+            margin: 0;
+        }
+        .container {
+            padding: 20px;
+        }
+        .check-in-form, .security-form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        .check-in-form label, .security-form label {
+            font-weight: bold;
+        }
+        .check-in-form input, .security-form input, .security-form select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        .check-in-form button, .security-form button {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .check-in-form button:hover, .security-form button:hover {
+            background-color: #555;
+        }
+        .check-in-table, .security-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .check-in-table th, .security-table th, .check-in-table td, .security-table td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        .check-in-table th, .security-table th {
+            background-color: #333;
+            color: white;
+        }
+        .check-in-table tr:nth-child(even), .security-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .check-in-table tr:hover, .security-table tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Check-in & Security Management</h1>
+</header>
+
+<div class="container">
+
+    <div class="check-in-form">
+        <h2>Passenger Check-in</h2>
+        <form action="check_in.php" method="POST">
+            <label for="passport_number">Passport Number:</label>
+            <input type="text" id="passport_number" name="passport_number" placeholder="Enter passport number" required>
+            
+            <label for="passenger_name">Passenger Name:</label>
+            <input type="text" id="passenger_name" name="passenger_name" placeholder="Enter passenger's name" required>
+            
+            <label for="flight_number">Flight Number:</label>
+            <input type="text" id="flight_number" name="flight_number" placeholder="Enter flight number" required>
+            
+            <label for="seat_preference">Seat Preference:</label>
+            <select id="seat_preference" name="seat_preference" required>
+                <option value="Window">Window</option>
+                <option value="Aisle">Aisle</option>
+                <option value="Middle">Middle</option>
+            </select>
+            
+            <label for="baggage_weight">Baggage Weight (kg):</label>
+            <input type="number" id="baggage_weight" name="baggage_weight" min="1" placeholder="Enter baggage weight" required>
+
+            <button type="submit">Check-in Passenger</button>
+        </form>
+    </div>
+
+    <div class="security-form">
+        <h2>Security Check</h2>
+        <form action="security_check.php" method="POST">
+            <label for="passport_number_security">Passport Number:</label>
+            <input type="text" id="passport_number_security" name="passport_number_security" placeholder="Enter passport number" required>
+            
+            <label for="security_status">Security Status:</label>
+            <select id="security_status" name="security_status" required>
+                <option value="Cleared">Cleared</option>
+                <option value="Suspicious">Suspicious</option>
+                <option value="Detained">Detained</option>
+            </select>
+            
+            <label for="security_comments">Comments:</label>
+            <textarea id="security_comments" name="security_comments" rows="4" placeholder="Enter additional comments" required></textarea>
+
+            <button type="submit">Submit Security Check</button>
+        </form>
+    </div>
+
+    <h2>Checked-in Passengers</h2>
+    <table class="check-in-table">
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff & Operations Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+        h1 {
+            margin: 0;
+        }
+        .container {
+            padding: 20px;
+        }
+        .staff-form, .operation-form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        .staff-form label, .operation-form label {
+            font-weight: bold;
+        }
+        .staff-form input, .operation-form input, .operation-form select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        .staff-form button, .operation-form button {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .staff-form button:hover, .operation-form button:hover {
+            background-color: #555;
+        }
+        .staff-table, .operations-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .staff-table th, .operations-table th, .staff-table td, .operations-table td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        .staff-table th, .operations-table th {
+            background-color: #333;
+            color: white;
+        }
+        .staff-table tr:nth-child(even), .operations-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .staff-table tr:hover, .operations-table tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Staff & Operations Management</h1>
+</header>
+
+<div class="container">  
+
+    <div class="staff-form">
+        <h2>Add New Staff Member</h2>
+        <form action="add_staff.php" method="POST">
+            <label for="staff_name">Staff Name:</label>
+            <input type="text" id="staff_name" name="staff_name" placeholder="Enter staff's name" required>
+            
+            <label for="staff_role">Role:</label>
+            <select id="staff_role" name="staff_role" required>
+                <option value="Ground Staff">Ground Staff</option>
+                <option value="Pilot">Pilot</option>
+                <option value="Flight Attendant">Flight Attendant</option>
+                <option value="Security">Security</option>
+                <option value="Manager">Manager</option>
+            </select>
+            
+            <label for="staff_email">Email:</label>
+            <input type="email" id="staff_email" name="staff_email" placeholder="Enter staff's email" required>
+            
+            <label for="staff_phone">Phone:</label>
+            <input type="tel" id="staff_phone" name="staff_phone" placeholder="Enter staff's phone number" required>
+
+            <button type="submit">Add Staff</button>
+        </form>
+    </div>
+
+  
+    <div class="operation-form">
+        <h2>Assign Operations Task</h2>
+        <form action="assign_operation.php" method="POST">
+            <label for="staff_id">Staff ID:</label>
+            <input type="number" id="staff_id" name="staff_id" placeholder="Enter staff ID" required>
+
+            <label for="operation_task">Operation Task:</label>
+            <select id="operation_task" name="operation_task" required>
+                <option value="Check-in">Check-in</option>
+                <option value="Baggage Handling">Baggage Handling</option>
+                <option value="Security Check">Security Check</option>
+                <option value="Boarding">Boarding</option>
+                <option value="Flight Operations">Flight Operations</option>
+            </select>
+
+            <label for="task_date">Task Date:</label>
+            <input type="date" id="task_date" name="task_date" required>
+
+            <label for="task_time">Task Time:</label>
+            <input type="time" id="task_time" name="task_time" required>
+
+            <button type="submit">Assign Task</button>
+        </form>
+    </div>
+
+</body>
+</html>

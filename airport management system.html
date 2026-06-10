@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airport Management System</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        header {
+            background-color: #1A2A3C;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 36px;
+            font-weight: 600;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 25px;
+            margin: 0 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: #2980B9;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1623888676435-d3b01b4d1dc0?q=80&w=1674&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+
+        .cta-btn {
+            background-color: #E74C3C;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 30px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background-color: #C0392B;
+            transform: scale(1.05);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 50px;
+            text-align: center;
+        }
+
+        .features div {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .features div:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .features i {
+            font-size: 40px;
+            color: #2980B9;
+        }
+
+        .features h3 {
+            margin-top: 15px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        footer {
+            background-color: #2C3E50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        footer a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #E74C3C;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav a {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Airport Management System</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="flight&schedule.html">Flights & Schedules</a>
+            <a href="Check-in & Security.html">Check-in & Security</a>
+            <a href="baggage_handling.html">Baggage Handling</a>
+            <a href="staff&operations.html">Staff & Operations</a>
+            <a href="Reports & Analytics.html">Reports & Analytics</a>
+            <a href="Settings.html">Settings</a>
+            <a href="about us.html">About Us</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Find And Book A Great Experience</h1>
+    </section>
+
+    <section class="features">
+        <div>
+            <i class="fas fa-plane-departure"></i>
+            <h3>Real-time Flight Tracking</h3>
+            <p>Track flights in real-time with up-to-date information on arrivals and departures.</p>
+        </div>
+        <div>
+            <i class="fas fa-luggage-cart"></i>
+            <h3>Baggage Handling</h3>
+            <p>Efficient management of baggage tracking and delivery.</p>
+        </div>
+        <div>
+            <i class="fas fa-shield-alt"></i>
+            <h3>Security System Integration</h3>
+            <p>Ensure safety with automated security checks and alerts.</p>
+        </div>
+        <div>
+            <i class="fas fa-chart-line"></i>
+            <h3>Analytics & Reports</h3>
+            <p>Gain insights into airport performance and make data-driven decisions.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Airport Management System | <a href="privacy policy.html">Privacy Policy</a> | <a href="Terms & Conditions.html">Terms & Conditions</a></p>
+        <p>Follow us: 
+            <a href="#">Facebook</a> | 
+            <a href="#">Twitter</a> | 
+            <a href="#">LinkedIn</a>
+        </p>
+    </footer>
+
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+
+</body>
+</html>

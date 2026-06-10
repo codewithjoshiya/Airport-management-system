@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Settings - Airport Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .sidebar {
+            height: 100%;
+            width: 250px;
+            background-color: #333;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+        }
+
+        .sidebar a:hover {
+            background-color: #575757;
+        }
+
+        
+        .content {
+            margin-left: 260px;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+       
+        .settings-panel {
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .settings-panel h2 {
+            color: #333;
+        }
+
+        .settings-panel label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .settings-panel input[type="text"], .settings-panel input[type="number"], .settings-panel select {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .settings-panel button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .settings-panel button:hover {
+            background-color: #45a049;
+        }
+
+        
+        .success-message {
+            display: none;
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+       
+        .active {
+            background-color: #575757;
+        }
+    </style>
+</head>
+<body>
+
+   
+    <div class="sidebar">
+        <h2 style="text-align:center; color:white;">Settings</h2>
+        <a href="#general" onclick="showPanel('general')" class="active">General Settings</a>
+        <a href="#flight" onclick="showPanel('flight')">Flight Management</a>
+        <a href="#staff" onclick="showPanel('staff')">Staff Settings</a>
+        <a href="#preferences" onclick="showPanel('preferences')">System Preferences</a>
+    </div>
+
+    <div class="content">
+        <h1>Settings</h1>
+
+       
+        <div id="general" class="settings-panel">
+            <h2>General Settings</h2>
+            <label for="airport-name">Airport Name</label>
+            <input type="text" id="airport-name" placeholder="Enter airport name">
+            
+            <label for="timezone">Timezone</label>
+            <select id="timezone">
+                <option value="UTC">UTC</option>
+                <option value="GMT">GMT</option>
+                <option value="EST">EST</option>
+                <option value="PST">PST</option>
+            </select>
+            
+            <button onclick="saveChanges('general')">Save Changes</button>
+        </div>
+
+        
+        <div id="flight" class="settings-panel" style="display:none;">
+            <h2>Flight Management</h2>
+            <label for="flight-status">Default Flight Status</label>
+            <select id="flight-status">
+                <option value="on-time">On Time</option>
+                <option value="delayed">Delayed</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+            
+            <label for="max-passengers">Max Passengers per Flight</label>
+            <input type="number" id="max-passengers" placeholder="Enter max passengers">
+            
+            <button onclick="saveChanges('flight')">Save Changes</button>
+        </div>
+
+       
+        <div id="staff" class="settings-panel" style="display:none;">
+            <h2>Staff Settings</h2>
+            <label for="staff-role">Assign Staff Role</label>
+            <select id="staff-role">
+                <option value="pilot">Pilot</option>
+                <option value="crew">Crew</option>
+                <option value="ground">Ground Staff</option>
+                <option value="admin">Admin</option>
+            </select>
+            
+            <label for="staff-name">Staff Name</label>
+            <input type="text" id="staff-name" placeholder="Enter staff name">
+            
+            <button onclick="saveChanges('staff')">Save Changes</button>
+        </div>
+
+       
+        <div id="preferences" class="settings-panel" style="display:none;">
+            <h2>System Preferences</h2>
+            <label for="language">System Language</label>
+            <select id="language">
+                <option value="english">English</option>
+                <option value="french">French</option>
+                <option value="spanish">Spanish</option>
+                <option value="german">German</option>
+            </select>
+            
+            <label for="theme">Theme</label>
+            <select id="theme">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+            </select>
+            
+            <button onclick="saveChanges('preferences')">Save Changes</button>
+        </div>
+
+        
+        <div id="success-message" class="success-message">
+            <h2>Changes Saved Successfully!</h2>
+            <p>Your settings have been successfully saved. You will be redirected shortly...</p>
+        </div>
+
+    </div>
+
+    <script>
+       
+        function showPanel(panelId) {
+           
+            const panels = document.querySelectorAll('.settings-panel');
+            panels.forEach(panel => {
+                panel.style.display = 'none';
+            });
+
+            
+            const links = document.querySelectorAll('.sidebar a');
+            links.forEach(link => {
+                link.classList.remove('active');
+            });
+
+           
+            document.getElementById(panelId).style.display = 'block';
+            const activeLink = document.querySelector(`.sidebar a[href="#${panelId}"]`);
+            activeLink.classList.add('active');
+        }
+
+       
+        function saveChanges(panelId) {
+            document.getElementById(panelId).style.display = 'none';
+
+          
+            const successMessage = document.getElementById('success-message');
+            successMessage.style.display = 'block';
+
+           
+            setTimeout(function() {
+                window.location.href = 'sucess.html';
+            }, 3000);
+        }
+
+       
+        document.addEventListener('DOMContentLoaded', function() {
+            showPanel('general');
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight & Schedule</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+        h1 {
+            margin: 0;
+        }
+        .container {
+            padding: 20px;
+        }
+        .search-form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .search-form label {
+            font-weight: bold;
+        }
+        .search-form input, .search-form select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        .search-form button {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 4px;
+            width: 100%;
+        }
+        .search-form button:hover {
+            background-color: #444;
+        }
+        .flight-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .flight-table th, .flight-table td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        .flight-table th {
+            background-color: #333;
+            color: white;
+        }
+        .flight-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .flight-table tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Airport Flight & Schedule</h1>
+</header>
+
+<div class="container">
+    <div class="search-form">
+        <h2>Search for Flights</h2>
+        <form action="index.php" method="POST">
+            <label for="departure_airport">Departure Airport:</label>
+            <input type="text" id="departure_airport" name="departure_airport" placeholder="Enter departure airport" required>
+            
+            <label for="arrival_airport">Arrival Airport:</label>
+            <input type="text" id="arrival_airport" name="arrival_airport" placeholder="Enter arrival airport" required>
+            
+            <label for="departure_date">Departure Date:</label>
+            <input type="date" id="departure_date" name="departure_date" required>
+            
+            <label for="departure_time">Departure Time:</label>
+            <input type="time" id="departure_time" name="departure_time">
+
+            <button type="submit">Search Flights</button>
+        </form>
+    </div>
+
+    <h2>Flight Schedule</h2>
+    <table class="flight-table">
+        <thead>
+            <tr>
+                <th>Departure Airport</th>
+                <th>Arrival Airport</th>
+                <th>Departure Date</th>
+                <th>Departure Time</th>
+            </tr>
+        </thead>
+        <tbody>

@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airport Baggage Handling System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .status {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 18px;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+        .log {
+            margin-top: 40px;
+            border-top: 2px solid #ccc;
+            padding-top: 10px;
+        }
+        .log ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .log li {
+            padding: 5px;
+            margin: 5px 0;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+        .log .baggage {
+            font-weight: bold;
+            color: #007bff;
+        }
+        .input-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        input[type="text"] {
+            padding: 10px;
+            width: 200px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Airport Baggage Handling System</h1>
+
+    <div class="input-container">
+        <label for="baggageId">Enter Baggage ID:</label>
+        <input type="text" id="baggageId" placeholder="Baggage ID (e.g. BAG123)" />
+    </div>
+
+    <div class="button-container">
+        <button onclick="checkInBaggage()">Check-in Baggage</button>
+        <button onclick="scanBaggage()">Scan Baggage</button>
+        <button onclick="loadBaggage()">Load Baggage onto Plane</button>
+        <button onclick="unloadBaggage()">Unload Baggage</button>
+        <button onclick="trackBaggage()">Track Baggage</button>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div class="log">
+        <h3>Action Logs:</h3>
+        <ul id="actionLogs"></ul>
+    </div>
+</div>
+
+<script>
+    const baggageDatabase = {};
+
+    function generateBaggageId() {
+        return "BAG" + Math.floor(Math.random() * 1000);
+    }
+
+
+    function checkInBaggage() {
+        const baggageId = document.getElementById('baggageId').value;
+        if (!baggageId) {
+            document.getElementById('status').innerHTML = '<span class="error">Please enter a valid Baggage ID!</span>';
+            return;
+        }
+        baggageDatabase[baggageId] = 'Checked-in';
+        updateStatus(`Baggage ${baggageId} checked-in successfully.`);
+        logAction(`Baggage ${baggageId} checked-in.`);
+    }
+
+    function scanBaggage() {
+        const baggageId = document.getElementById('baggageId').value;
+        if (!baggageId || !baggageDatabase[baggageId]) {
+            document.getElementById('status').innerHTML = '<span class="error">Invalid or non-existent Baggage ID!</span>';
+            return;
+        }
+        baggageDatabase[baggageId] = 'Scanned';
+        updateStatus(`Baggage ${baggageId} scanned successfully.`);
+        logAction(`Baggage ${baggageId} scanned.`);
+    }
+
+    function loadBaggage() {
+        const baggageId = document.getElementById('baggageId').value;
+        if (!baggageId || !baggageDatabase[baggageId]) {
+            document.getElementById('status').innerHTML = '<span class="error">Invalid or non-existent Baggage ID!</span>';
+            return;
+        }
+        baggageDatabase[baggageId] = 'Loaded onto Plane';
+        updateStatus(`Baggage ${baggageId} loaded onto plane successfully.`);
+        logAction(`Baggage ${baggageId} loaded onto plane.`);
+    }
+
+    function unloadBaggage() {
+        const baggageId = document.getElementById('baggageId').value;
+        if (!baggageId || !baggageDatabase[baggageId]) {
+            document.getElementById('status').innerHTML = '<span class="error">Invalid or non-existent Baggage ID!</span>';
+            return;
+        }
+        baggageDatabase[baggageId] = 'Unloaded';
+        updateStatus(`Baggage ${baggageId} unloaded successfully.`);
+        logAction(`Baggage ${baggageId} unloaded.`);
+    }
+
+    function trackBaggage() {
+        const baggageId = document.getElementById('baggageId').value;
+        if (!baggageId || !baggageDatabase[baggageId]) {
+            document.getElementById('status').innerHTML = '<span class="error">Invalid or non-existent Baggage ID!</span>';
+            return;
+        }
+        const status = baggageDatabase[baggageId];
+        document.getElementById('status').innerHTML = `<span class="success">Current status of Baggage ${baggageId}: ${status}</span>`;
+        logAction(`Tracking Baggage ${baggageId} - Status: ${status}`);
+    }
+
+    function updateStatus(message) {
+        document.getElementById('status').innerHTML = `<span class="success">${message}</span>`;
+    }
+
+    function logAction(message) {
+        const actionLogs = document.getElementById('actionLogs');
+        const logItem = document.createElement('li');
+        logItem.textContent = message;
+        actionLogs.appendChild(logItem);
+    }
+</script>
+
+</body>
+</html>
